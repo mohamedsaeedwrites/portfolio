@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محمد سعيد — برمجة وتحليل بيانات</title>
+<meta name="description" content="محمد سعيد، منفّذ خدمات رقمية: برمجة أدوات وبوتات، لوحات معلومات وتحليل بيانات، عروض وتقارير، وهويات بصرية وشعارات. أسعار ومدد تسليم واضحة، وأعمال شغالة تقدر تجربها.">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:title" content="محمد سعيد — برمجة وتحليل بيانات">
+<meta property="og:description" content="أدوات وبوتات، لوحات معلومات وتحليل بيانات، عروض وتقارير، وهوية بصرية. أعمال شغالة على لينك مباشر.">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1117'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='IBM Plex Sans Arabic, system-ui, sans-serif' font-size='34' font-weight='600' fill='%23fbfaf7'%3Eم%3C/text%3E%3Ccircle cx='47' cy='47' r='3.4' fill='%230f6b58'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* الحركة تحسين مش شرط: لو المتصفح مش داعم أو الحركة متلغية، المحتوى بيفضل ظاهر. وبعد 3 ثواني بنشيل الحركة خالص كشبكة أمان. */
+(function () {
+  var html = document.documentElement;
+  try {
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      html.classList.add('anim');
+      setTimeout(function () { html.classList.remove('anim'); }, 3000);
+    }
+  } catch (e) { html.classList.remove('anim'); }
+})();
+</script>
+<style>
+/* محمد سعيد — بورتفوليو
+   خطوط: IBM Plex Sans Arabic (محلية في الخطوط)
+   الألوان: حبر غامق + ورق دافي + أخضر واحد + ذهبي للأرقام */
+
+:root{
+  --ink:#0d1117;
+  --ink-2:#161d26;
+  --ink-3:#26303c;
+  --paper:#fbfaf7;
+  --surface:#ffffff;
+  --line:#e7e3db;
+  --line-2:#d8d3c9;
+  --muted:#5c6773;
+  --accent:#0f6b58;
+  --accent-2:#0b5346;
+  --accent-soft:#e9f3ef;
+  --gold:#a86a15;
+  --radius:16px;
+  --wrap:1140px;
+  --shadow:0 1px 2px rgba(13,17,23,.04), 0 8px 24px rgba(13,17,23,.06);
+  --shadow-lg:0 2px 4px rgba(13,17,23,.05), 0 24px 60px rgba(13,17,23,.12);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'PlexAr',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:17px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+h1,h2,h3{margin:0;line-height:1.3;letter-spacing:-.01em;font-weight:600}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+img{max-width:100%;display:block}
+b,strong{font-weight:600}
+
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 22px}
+
+.skip{
+  position:absolute;inset-inline-start:-9999px;top:10px;z-index:99;
+  background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;
+}
+.skip:focus{inset-inline-start:16px}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* ---------- header ---------- */
+.top{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,250,247,.82);
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid transparent;
+  transition:border-color .25s ease, background .25s ease;
+}
+.top.is-stuck{border-bottom-color:var(--line);background:rgba(251,250,247,.94)}
+.top__in{display:flex;align-items:center;justify-content:space-between;gap:18px;height:70px}
+
+.brand{display:flex;align-items:center;gap:12px}
+.brand__mark{
+  width:38px;height:38px;flex:0 0 38px;border-radius:11px;
+  background:var(--ink);color:#fff;display:grid;place-items:center;
+  font-weight:600;font-size:19px;line-height:1;
+}
+.brand__txt{display:flex;flex-direction:column;font-weight:600;font-size:16px;line-height:1.35}
+.brand__txt em{font-style:normal;font-weight:400;font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+
+.nav{display:flex;align-items:center;gap:26px;font-size:15px}
+.nav a{color:var(--ink-3);transition:color .2s ease}
+.nav a:hover{color:var(--ink)}
+.nav a.btn{color:#fff}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--ink);color:#fff;
+  padding:14px 22px;border-radius:12px;
+  font-weight:500;font-size:15.5px;line-height:1;
+  border:1px solid var(--ink);
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+  will-change:transform;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(13,17,23,.16)}
+.btn:active{transform:translateY(0)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.btn--ghost:hover{background:#fff;border-color:var(--ink);box-shadow:0 10px 24px rgba(13,17,23,.08)}
+.btn--sm{padding:10px 16px;font-size:14px;border-radius:10px}
+.btn--light{background:#fff;color:var(--ink);border-color:#fff}
+.btn--outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.34)}
+.btn--outline:hover{background:rgba(255,255,255,.08);box-shadow:none}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(900px 380px at 88% -10%, #eaf2ee 0%, rgba(234,242,238,0) 70%),
+    radial-gradient(700px 340px at 8% 0%, #f6efe3 0%, rgba(246,239,227,0) 68%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(to left, rgba(13,17,23,.045) 1px, transparent 1px);
+  background-size:76px 100%;
+  mask-image:linear-gradient(to bottom, rgba(0,0,0,.5), transparent 65%);
+  -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.5), transparent 65%);
+}
+.hero__in{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1.06fr .94fr;align-items:center;
+  gap:56px;padding-top:74px;padding-bottom:84px;
+}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:13.5px;color:var(--accent-2);font-weight:500;
+  background:var(--accent-soft);border:1px solid #d3e7df;
+  padding:7px 14px;border-radius:999px;margin-bottom:22px;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);position:relative}
+.dot::after{
+  content:"";position:absolute;inset:-4px;border-radius:50%;
+  border:1px solid var(--accent);opacity:.5;animation:pulse 2.6s ease-out infinite;
+}
+@keyframes pulse{0%{transform:scale(.7);opacity:.6}70%{transform:scale(1.6);opacity:0}100%{opacity:0}}
+
+h1{font-size:clamp(2rem,3.6vw,3.15rem);font-weight:600;line-height:1.24}
+.hl{position:relative;color:var(--accent-2)}
+.hl::after{
+  content:"";position:absolute;inset-inline:-2px;bottom:.08em;height:.34em;
+  background:linear-gradient(to left,#cfe6dd,rgba(207,230,221,.25));
+  z-index:-1;border-radius:3px;
+}
+.lead{color:var(--muted);font-size:clamp(1rem,1.15vw,1.09rem);line-height:1.85;margin-top:20px;max-width:34em}
+
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+.facts{display:flex;gap:34px;margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}
+.facts li{display:flex;flex-direction:column;gap:2px}
+.facts b{font-size:20px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--muted)}
+
+/* code card */
+.code{
+  background:linear-gradient(180deg,#111821,#0c1117);
+  border:1px solid #1f2833;
+  border-radius:18px;overflow:hidden;
+  box-shadow:var(--shadow-lg);
+  transform:rotate(-.6deg);
+}
+.code__bar{
+  display:flex;align-items:center;gap:7px;
+  padding:12px 16px;border-bottom:1px solid #1d2530;background:#0f161e;
+}
+.code__bar i{width:9px;height:9px;border-radius:50%;background:#2b3542}
+.code__bar i:nth-child(1){background:#3f4b5b}
+.code__bar i:nth-child(2){background:#38445a}
+.code__bar i:nth-child(3){background:#2f6d5c}
+.code__bar em{
+  margin-inline-start:auto;font-style:normal;font-size:12px;color:#7d8b9b;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;
+}
+.code pre{
+  margin:0;padding:20px 18px 24px;overflow:auto;
+  direction:ltr;text-align:left;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13.2px;line-height:1.85;color:#c8d3df;
+  -webkit-font-smoothing:antialiased;
+}
+.code .k{color:#8fb7ff}
+.code .s{color:#9fd6b4}
+.code .f{color:#e2c07a}
+.code__foot{
+  display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 18px;
+}
+.code__tag{
+  font-size:12px;color:#9fb0c2;border:1px solid #26313e;background:#141c25;
+  padding:5px 11px;border-radius:999px;
+}
+
+/* ---------- sections ---------- */
+.sec{padding:88px 0}
+.sec--work{background:linear-gradient(180deg,#f7f5f0,var(--paper));border-block:1px solid var(--line)}
+.sec__head{max-width:44em;margin-bottom:44px}
+.kicker{
+  font-size:12.5px;letter-spacing:.14em;color:var(--gold);font-weight:500;
+  margin-bottom:14px;font-variant-numeric:tabular-nums;
+}
+.sec__head h2,.about h2{font-size:clamp(1.5rem,2.4vw,2.05rem);font-weight:600}
+.sub{color:var(--muted);margin-top:12px;font-size:15.5px}
+.note{color:var(--muted);font-size:13.5px;margin-top:22px;padding-inline-start:14px;border-inline-start:2px solid var(--line-2)}
+
+/* ---------- services ---------- */
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.svc__card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 26px 20px;display:flex;flex-direction:column;
+  transition:border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+.svc__card:hover{border-color:#cfd8d3;box-shadow:var(--shadow);transform:translateY(-2px)}
+.svc__ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent-2);margin-bottom:18px;
+}
+.svc__ico svg{width:22px;height:22px}
+.svc__card h3{font-size:18.5px}
+.svc__card > p{color:var(--muted);font-size:14.8px;line-height:1.8;margin-top:10px}
+
+.price{margin-top:20px;border-top:1px dashed var(--line-2)}
+.price li{
+  display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:baseline;
+  padding:13px 0;border-bottom:1px dashed var(--line);
+  font-size:14.2px;
+}
+.price li:last-child{border-bottom:0}
+.price span{color:var(--ink-3)}
+.price b{
+  color:var(--gold);font-weight:600;font-size:15px;
+  font-variant-numeric:tabular-nums;direction:ltr;
+}
+.price i{
+  grid-column:2;font-style:normal;font-size:12px;color:var(--muted);
+  text-align:end;
+}
+.svc__link{
+  margin-top:auto;padding-top:14px;font-size:14px;font-weight:500;color:var(--accent-2);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.svc__link span{transition:transform .2s ease}
+.svc__link:hover span{transform:translate(2px,-2px)}
+
+/* ---------- projects ---------- */
+/* معرض الأعمال: أعمدة بتتوازن لوحدها مهما زاد عدد المشاريع */
+.grid{column-count:3;column-gap:26px}
+.card{
+  break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;
+  margin:0 0 26px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+.card:hover{border-color:#cfd8d3;box-shadow:var(--shadow);transform:translateY(-3px)}
+.card__media{position:relative;display:block;background:#eef0ef;border-bottom:1px solid var(--line)}
+.card__media img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.card__tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.card__tags span{
+  font-size:11.5px;color:var(--accent-2);background:var(--accent-soft);
+  border:1px solid #d9e9e3;padding:3px 9px;border-radius:999px;
+}
+.card__body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card__body h3{font-size:17.5px}
+.card__body p{color:var(--muted);font-size:14.4px;line-height:1.8}
+.card__link{
+  margin-top:auto;padding-top:8px;font-size:14px;font-weight:500;color:var(--accent-2);
+  display:inline-flex;align-items:center;gap:7px;
+}
+.card__link svg{width:15px;height:15px;transition:transform .2s ease}
+.card:hover .card__link svg{transform:translate(2px,-2px)}
+.card__soon{color:var(--muted);font-size:13.5px;padding-top:8px}
+
+.fallback{margin-top:24px;display:grid;gap:8px}
+.fallback a{color:var(--accent-2);text-decoration:underline}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:start}
+.about__text p{color:var(--muted);margin-top:18px;font-size:16px;line-height:1.9}
+.about__text h2{margin-bottom:4px}
+.mini{font-size:12.5px;letter-spacing:.12em;color:var(--gold);font-weight:500;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips li{
+  font-size:13.5px;background:#fff;border:1px solid var(--line);
+  padding:8px 14px;border-radius:999px;color:var(--ink-3);
+}
+
+/* ---------- contact ---------- */
+.contact{
+  background:
+    radial-gradient(700px 300px at 15% 0%, rgba(15,107,88,.28), transparent 65%),
+    var(--ink);
+  color:#fff;padding:70px 0;
+}
+.contact__in{display:flex;align-items:center;justify-content:space-between;gap:36px;flex-wrap:wrap}
+.contact h2{font-size:clamp(1.5rem,2.4vw,2rem)}
+.contact p{color:#b6c1cc;margin-top:12px;font-size:15.5px;max-width:32em}
+.contact__btns{display:flex;flex-wrap:wrap;gap:12px}
+.contact .btn--light{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;direction:ltr}
+
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--paper)}
+.foot__in{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding-block:24px;font-size:13.5px;color:var(--muted);
+}
+.foot__links{display:flex;gap:18px}
+.foot__links a:hover{color:var(--ink)}
+
+/* ---------- reveal: المحتوى ظاهر افتراضيًا، والحركة زيادة ---------- */
+.reveal{opacity:1;transform:none}
+html.anim .reveal{
+  transition:opacity .6s ease, transform .6s cubic-bezier(.22,.7,.3,1);
+}
+html.anim .reveal:not(.in){opacity:0;transform:translateY(16px)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .hero__in{grid-template-columns:1fr;gap:44px;padding-top:56px;padding-bottom:64px}
+  .code{transform:none;max-width:560px}
+  .svc{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr;gap:34px}
+  .sec{padding:70px 0}
+}
+
+@media (max-width:820px){
+  .nav a:not(.btn){display:none}
+  .grid{column-count:2}
+  .facts{gap:26px}
+}
+
+@media (max-width:640px){
+  .grid{column-count:1}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .top__in{height:64px}
+  .brand__txt em{display:none}
+  .hero__in{padding-top:40px;padding-bottom:52px}
+  h1{font-size:1.85rem}
+  .lead{font-size:15.5px;margin-top:16px}
+  .cta{flex-direction:column;align-items:stretch}
+  .cta .btn{width:100%}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px;padding-top:22px}
+  .facts b{font-size:17px}
+  .facts span{font-size:11.5px;line-height:1.5}
+  .code pre{font-size:12px;padding:16px 14px 18px}
+  .sec{padding:56px 0}
+  .sec__head{margin-bottom:30px}
+  .svc__card{padding:22px 20px 18px}
+  .card__body{padding:16px 18px 18px}
+  .contact{padding:52px 0}
+  .contact__btns{width:100%;flex-direction:column}
+  .contact__btns .btn{width:100%}
+  .foot__in{flex-direction:column;align-items:flex-start;gap:10px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.anim .reveal{opacity:1;transform:none;transition:none}
+  .dot::after{animation:none}
+  .btn,.card,.svc__card{transition:none}
+}
+
+@media print{
+  .top,.contact__btns,.cta{display:none}
+  body{background:#fff}
+}
+
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"محمد سعيد","jobTitle":"برمجة وتحليل بيانات","email":"mailto:nourganat2@gmail.com","url":"https://nafezly.com/u/mohamedsaid88","address":{"@type":"PostalAddress","addressCountry":"EG"},"knowsAbout":["تحليل بيانات","Power BI","Excel","Python","أتمتة العمليات","تطوير البرمجيات","تصميم الهوية البصرية"]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="top" id="topbar">
+  <div class="wrap top__in">
+    <a class="brand" href="#top" aria-label="محمد سعيد — الصفحة الرئيسية">
+      <span class="brand__mark" aria-hidden="true">م</span>
+      <span class="brand__txt">محمد سعيد<em>برمجة وتحليل بيانات</em></span>
+    </a>
+    <nav class="nav" aria-label="أقسام الصفحة">
+      <a href="#services">الخدمات</a>
+      <a href="#work">الأعمال</a>
+      <a href="#about">نبذة</a>
+      <a href="#contact" class="btn btn--sm">تواصل</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> متاح لمشاريع جديدة</p>
+        <h1>أدوات ولوحات بيانات<br><span class="hl">تشيل الشغل المتكرر</span></h1>
+        <p class="lead">أطوّر أدوات صغيرة وبوتات تؤدي مهمة محددة وتوفّر وقت صاحب الشغل، وأحوّل الأرقام إلى لوحات وتقارير تساعد على القرار. تسليم من يوم إلى أربعة أيام، وعربي بالكامل.</p>
+        <div class="cta">
+          <a class="btn" href="#work">شوف الأعمال</a>
+          <a class="btn btn--ghost" href="https://nafezly.com/u/mohamedsaid88" target="_blank" rel="noopener">اطلب خدمة على نفذلي</a>
+        </div>
+        <ul class="facts">
+          <li><b>4</b><span>خدمات أساسية</span></li>
+          <li><b>1–4</b><span>أيام للتسليم</span></li>
+          <li><b>مصر</b><span>وتسليم أونلاين</span></li>
+        </ul>
+      </div>
+
+      <aside class="code" aria-label="مثال على طريقة العمل">
+        <div class="code__bar"><i></i><i></i><i></i><em>totals.py</em></div>
+<pre><code><span class="k">import</span> csv
+<span class="k">from</span> collections <span class="k">import</span> Counter
+
+rows = <span class="f">list</span>(csv.<span class="f">DictReader</span>(<span class="f">open</span>(<span class="s">"sales.csv"</span>)))
+by_month = <span class="f">Counter</span>()
+
+<span class="k">for</span> r <span class="k">in</span> rows:
+    by_month[r[<span class="s">"month"</span>]] += <span class="f">float</span>(r[<span class="s">"total"</span>])
+
+<span class="k">for</span> m, v <span class="k">in</span> <span class="f">sorted</span>(by_month.items()):
+    <span class="f">print</span>(m, <span class="s">f"{v:,.0f}"</span>)</code></pre>
+        <div class="code__foot">
+          <span class="code__tag">تنظيف البيانات</span>
+          <span class="code__tag">حساب المؤشرات</span>
+          <span class="code__tag">تقرير يقرأ</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <p class="kicker">01 — الخدمات</p>
+        <h2>سعر ومدة واضحة قبل ما تبدأ</h2>
+        <p class="sub">الأسعار والمدد من صفحتي على نفذلي، وتقدر تطلب الخدمة من هناك على طول.</p>
+      </header>
+
+      <div class="svc">
+        <article class="svc__card reveal">
+          <div class="svc__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13.5 6l-3 12"/></svg>
+          </div>
+          <h3>برمجة أدوات وبوتات</h3>
+          <p>أدوات صغيرة تؤدي مهمة محددة، وبوتات تيليجرام، وربط النماذج بالشيتات والمتابعة التلقائية.</p>
+          <ul class="price">
+            <li><span>أتمتة المهام المتكررة وبوت تيليجرام</span><b>$25</b><i>3 أيام</i></li>
+            <li><span>أتمتة نموذج أو حجز مواعيد ومتابعتها</span><b>$20</b><i>3 أيام</i></li>
+          </ul>
+          <a class="svc__link" href="https://nafezly.com/u/mohamedsaid88/services" target="_blank" rel="noopener">اطلب من نفذلي <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="svc__card reveal">
+          <div class="svc__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5M4 19h16M8 15v-4M12.5 15V7M17 15v-6"/></svg>
+          </div>
+          <h3>لوحات معلومات وتحليل بيانات</h3>
+          <p>داشبورد يقرأ أرقامك بدل ما تفتح ملفات، وتحليل يوصل من الأرقام لقرار مكتوب.</p>
+          <ul class="price">
+            <li><span>داشبورد إكسل أو Power BI للمبيعات والمصروفات</span><b>$20</b><i>يومان</i></li>
+            <li><span>تحليل بيانات وتقرير منسّق — من الأرقام لقرار</span><b>$35</b><i>3 أيام</i></li>
+          </ul>
+          <a class="svc__link" href="https://nafezly.com/u/mohamedsaid88/services" target="_blank" rel="noopener">اطلب من نفذلي <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="svc__card reveal">
+          <div class="svc__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H4zM9 20h6M12 16v4"/></svg>
+          </div>
+          <h3>عروض وتقارير</h3>
+          <p>عرض تقديمي مرتّب من محتواك، أو تقرير مكتوب بمصادر موثقة وجداول ورسوم.</p>
+          <ul class="price">
+            <li><span>عرض تقديمي احترافي من محتواك</span><b>$30</b><i>3 أيام</i></li>
+            <li><span>تقرير أو بحث منسّق بمصادر موثقة</span><b>$30</b><i>4 أيام</i></li>
+          </ul>
+          <a class="svc__link" href="https://nafezly.com/u/mohamedsaid88/services" target="_blank" rel="noopener">اطلب من نفذلي <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="svc__card reveal">
+          <div class="svc__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>
+          </div>
+          <h3>هوية بصرية وشعارات</h3>
+          <p>شعار نظيف بملفات مفتوحة، وهوية كاملة بألوان وخطوط وتطبيقات على الكارت والترويسة.</p>
+          <ul class="price">
+            <li><span>هوية بصرية كاملة — شعار وألوان وتطبيقات</span><b>$45</b><i>4 أيام</i></li>
+            <li><span>شعار احترافي مع نسخة قابلة للتكبير PNG + SVG</span><b>$20</b><i>يوم واحد</i></li>
+          </ul>
+          <a class="svc__link" href="https://nafezly.com/u/mohamedsaid88/services" target="_blank" rel="noopener">اطلب من نفذلي <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <p class="note">الأسعار بالدولار على منصة نفذلي، والطلب والدفع من خلالها.</p>
+    </div>
+  </section>
+
+  <section class="sec sec--work" id="work">
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <p class="kicker">02 — الأعمال</p>
+        <h2>أعمال شغالة، مش صور</h2>
+        <p class="sub">كل مشروع هنا على لينك مباشر تقدر تفتحه وتجربه بنفسك.</p>
+      </header>
+
+      <div class="grid" id="projects" aria-live="polite"></div>
+
+      <noscript>
+        <ul class="fallback">
+          <li><a href="https://daftar-crm.netlify.app">دفتر — إدارة العملاء والمهام</a></li>
+          <li><a href="https://mustakhlas.netlify.app">مستخلص — قراءة الفواتير</a></li>
+          <li><a href="https://sales-report-ar.netlify.app">تقرير أداء المبيعات</a></li>
+        </ul>
+      </noscript>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap about">
+      <div class="about__text reveal">
+        <p class="kicker">03 — نبذة</p>
+        <h2>أبدأ من السؤال: إيه اللي بيتكرر كل يوم؟</h2>
+        <p>أنا محمد سعيد، منفّذ خدمات رقمية من مصر. أطوّر أدوات وبرامج صغيرة وبوتات تؤدي مهمة محددة وتوفّر وقت صاحب العمل، وأحوّل البيانات إلى لوحات معلومات وتقارير تساعد على اتخاذ القرار.</p>
+        <p>أصلح السكربتات المتعطلة وأكمل ما بدأه غيري، وأستخدم الأتمتة لتقليل العمل اليدوي المتكرر. وأصمم هوية بصرية وشعارات عند الحاجة، عشان الشكل يمشي مع الشغل.</p>
+      </div>
+      <div class="about__side reveal">
+        <p class="mini">أشتغل بيه</p>
+        <ul class="chips">
+          <li>Python</li>
+          <li>Excel</li>
+          <li>Power BI</li>
+          <li>تحليل بيانات</li>
+          <li>أتمتة العمليات</li>
+          <li>قواعد بيانات</li>
+          <li>تصميم مواقع</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact__in">
+      <div>
+        <h2>عندك شغل بيتكرر كل يوم؟</h2>
+        <p>ابعت وصف الشغل والملفات اللي عندك، وأقولك لو أقدر أعمله وإمتى أسلمه.</p>
+      </div>
+      <div class="contact__btns">
+        <a class="btn btn--light" href="mailto:nourganat2@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9">nourganat2@gmail.com</a>
+        <a class="btn btn--outline" href="https://nafezly.com/u/mohamedsaid88" target="_blank" rel="noopener">صفحتي على نفذلي ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p>محمد سعيد — برمجة وتحليل بيانات</p>
+    <p class="foot__links">
+      <a href="mailto:nourganat2@gmail.com">إيميل</a>
+      <a href="https://nafezly.com/u/mohamedsaid88" target="_blank" rel="noopener">نفذلي</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+/* بورتفوليو محمد سعيد — كل المشاريع بتتقرأ من projects.json
+   لإضافة مشروع: زوّد سطر واحد في المصفوفة وحط الصورة في  */
+
+(function () {
+  'use strict';
+
+  var grid = document.getElementById('projects');
+  var topbar = document.getElementById('topbar');
+
+  var arrow =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
+    '<path d="M7 17L17 7M17 7H9M17 7v8"/></svg>';
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function projectCard(p, index) {
+    var tags = (p.tags || [])
+      .map(function (t) {
+        return '<span>' + esc(t) + '</span>';
+      })
+      .join('');
+
+    var media = p.image
+      ? '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="' +
+        (index < 2 ? 'eager' : 'lazy') + '" decoding="sync" width="1280" height="800">'
+      : '';
+
+    var action = p.url
+      ? '<a class="card__link" href="' + esc(p.url) + '" target="_blank" rel="noopener">افتح المشروع ' + arrow + '</a>'
+      : '<span class="card__soon">' + esc(p.note || 'قيد التنفيذ') + '</span>';
+
+    return (
+      '<article class="card reveal">' +
+      '<a class="card__media" href="' + esc(p.url || '#work') + '"' +
+      (p.url ? ' target="_blank" rel="noopener"' : '') + ' tabindex="-1" aria-hidden="true">' +
+      media +
+      '</a>' +
+      '<div class="card__body">' +
+      (tags ? '<div class="card__tags">' + tags + '</div>' : '') +
+      '<h3>' + esc(p.title) + '</h3>' +
+      '<p>' + esc(p.desc) + '</p>' +
+      action +
+      '</div></article>'
+    );
+  }
+
+  function render(projects) {
+    if (!projects || !projects.length) {
+      grid.innerHTML = '<p class="card__soon">مفيش مشاريع مضافة لحد الآن.</p>';
+      return;
+    }
+    grid.innerHTML = projects.map(projectCard).join('');
+    observe();
+    setTimeout(function () {
+      document.querySelectorAll('.reveal:not(.in)').forEach(function (el) { el.classList.add('in'); });
+    }, 700);
+  }
+
+  /* ---------- ظهور تدريجي عند التمرير ---------- */
+  var io = null;
+  function observe() {
+    var items = document.querySelectorAll('.reveal:not(.in)');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    // اللي ظاهر في الشاشة من أول لحظة يبان على طول
+    items.forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.95) el.classList.add('in');
+    });
+    items = document.querySelectorAll('.reveal:not(.in)');
+    if (!io) {
+      io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+      );
+    }
+    items.forEach(function (el, i) {
+      el.style.transitionDelay = Math.min(i * 55, 220) + 'ms';
+      io.observe(el);
+    });
+  }
+
+  /* ---------- خط تحت الهيدر عند التمرير ---------- */
+  function onScroll() {
+    if (!topbar) return;
+    topbar.classList.toggle('is-stuck', window.scrollY > 8);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  observe();
+
+  // شبكة أمان: أي عنصر لسه مخفي بعد ثانية يظهر، عشان الصفحة ما تفضلش فاضية لو الحركة اتلغت
+  setTimeout(function () {
+    document.querySelectorAll('.reveal:not(.in)').forEach(function (el) { el.classList.add('in'); });
+  }, 900);
+
+  /* ---------- قراءة ملف البيانات ---------- */
+  fetch('projects.json', { cache: 'no-store' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      render(Array.isArray(data) ? data : data.projects);
+    })
+    .catch(function () {
+      grid.innerHTML =
+        '<p class="card__soon">تعذّر تحميل ملف الأعمال. افتح الصفحة من اللينك المنشور، أو حدّث الصفحة.</p>';
+    });
+})();
+setTimeout(function(){ if (location.search.indexOf('debug')>-1){ var im=document.querySelector('.card__media img'); var r=im.getBoundingClientRect(); var cs=getComputedStyle(im); document.title='DBG w='+Math.round(r.width)+' h='+Math.round(r.height)+' ar='+cs.aspectRatio+' css_h='+cs.height+' loaded='+im.complete+' nat='+im.naturalWidth+'x'+im.naturalHeight; } }, 1500);
+
+</script>
+</body>
+</html>
