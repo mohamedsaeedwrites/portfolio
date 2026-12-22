@@ -14,6 +14,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* الحركة تحسين مش شرط: لو المتصفح مش داعم أو الحركة متلغية، المحتوى بيفضل ظاهر. وبعد 3 ثواني بنشيل الحركة خالص كشبكة أمان. */
+(function () {
+  var html = document.documentElement;
+  try {
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      html.classList.add('anim');
+      setTimeout(function () { html.classList.remove('anim'); }, 3000);
+    }
+  } catch (e) { html.classList.remove('anim'); }
+})();
+</script>
 <style>
 /* محمد سعيد — بورتفوليو
    خطوط: IBM Plex Sans Arabic (محلية في الخطوط)
